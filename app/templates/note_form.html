@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% if note %}Изменить заметку{% else %}Новая заметка{% endif %} — Заметки{% endblock %}
+{% block content %}
+<h2>{% if note %}Изменить заметку{% else %}Новая заметка{% endif %}</h2>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ action }}" class="note-form">
+    <label for="title">Заголовок</label>
+    <input type="text" id="title" name="title" maxlength="200" required
+           value="{{ note.title if note else '' }}">
+
+    <label for="text">Текст</label>
+    <textarea id="text" name="text" rows="8">{{ note.text if note else '' }}</textarea>
+
+    <div class="form-actions">
+        <button type="submit">Сохранить</button>
+        <a href="/">Отмена</a>
+    </div>
+</form>
+{% endblock %}

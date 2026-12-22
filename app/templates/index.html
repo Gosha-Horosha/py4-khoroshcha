@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Заметки — список{% endblock %}
+{% block content %}
+<h2>Мои заметки</h2>
+
+<form method="get" action="/" class="search-form">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по заголовку и тексту...">
+    <button type="submit">Найти</button>
+    {% if q %}<a href="/">Сбросить</a>{% endif %}
+</form>
+
+{% if notes %}
+<ul class="note-list">
+    {% for note in notes %}
+    <li class="note-card">
+        <div class="note-head">
+            <a href="/notes/{{ note.id }}" class="note-title">{{ note.title }}</a>
+            <span class="note-date">{{ note.created_at }}</span>
+        </div>
+        {% if note.text %}<p class="note-preview">{{ note.text[:120] }}</p>{% endif %}
+        <div class="note-actions">
+            <a href="/notes/{{ note.id }}/edit">Изменить</a>
+            <form method="post" action="/notes/{{ note.id }}/delete"
+                  onsubmit="return confirm('Удалить заметку «{{ note.title }}»?');">
+                <button type="submit" class="danger">Удалить</button>
+            </form>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Заметок не найдено. <a href="/notes/new">Создать первую?</a></p>
+{% endif %}
+{% endblock %}

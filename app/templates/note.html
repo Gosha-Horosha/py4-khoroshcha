@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} — Заметки{% endblock %}
+{% block content %}
+<article class="note-full">
+    <h2>{{ note.title }}</h2>
+    <p class="note-date">Создано: {{ note.created_at }}</p>
+    <p class="note-text">{{ note.text }}</p>
+</article>
+<div class="note-actions">
+    <a href="/notes/{{ note.id }}/edit">Изменить</a>
+    <form method="post" action="/notes/{{ note.id }}/delete"
+          onsubmit="return confirm('Удалить заметку «{{ note.title }}»?');">
+        <button type="submit" class="danger">Удалить</button>
+    </form>
+    <a href="/">← К списку</a>
+</div>
+{% endblock %}

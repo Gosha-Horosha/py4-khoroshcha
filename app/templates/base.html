@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Заметки{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+    <h1><a href="/">Заметки</a></h1>
+    <nav>
+        <a href="/notes/new" class="button">Новая заметка</a>
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <p>Лабораторная работа #4 · FastAPI + Jinja2 + SQLite</p>
+</footer>
+</body>
+</html>
