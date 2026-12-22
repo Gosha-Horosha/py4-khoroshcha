@@ -1,11 +1,9 @@
 # Курс "Python в промышленном окружении"
 ## Лабораторная работа #4
-**Автор:** Гоша Хороша
-**Группа:** <укажите вашу группу>
+**Автор:** Георгий Хороща
 **Тема:** Заметки
-**Уровень:** хорошо
-**Приложение:** <вставить адрес после публикации, например https://py4-khoroshcha.onrender.com>
-**Репозиторий:** <вставить ссылку на GitHub-репозиторий>
+**Приложение:** https://py4-khoroshcha.onrender.com>
+**Репозиторий:** https://github.com/Gosha-Horosha/py4-khoroshcha
 
 ## Что реализовано
 - Проект из нескольких модулей: `app/main.py` (адреса и обработчики), `app/db.py` (подключение к SQLite), `app/models.py` (работа с таблицами), шаблоны в `app/templates/`, стили в `app/static/`, `requirements.txt` и этот `README.md`
@@ -20,8 +18,8 @@
 
 ```bash
 # 1. Склонировать репозиторий и перейти в папку проекта
-git clone <адрес репозитория> py4_khoroshcha
-cd py4_khoroshcha
+git clone <адрес репозитория> py4-khoroshcha
+cd py4-khoroshcha
 
 # 2. Создать виртуальное окружение и активировать его
 python3 -m venv .venv
@@ -34,7 +32,8 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Открыть в браузере: http://127.0.0.1:8000 — список заметок,
+Открыть в браузере:
+http://127.0.0.1:8000 — список заметок,
 http://127.0.0.1:8000/notebooks — блокноты,
 http://127.0.0.1:8000/docs — документация JSON API.
 
