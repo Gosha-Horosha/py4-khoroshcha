@@ -51,20 +51,16 @@ def index(request: Request, q: str = ""):
     """Список заметок с поиском по тексту (?q=...)."""
     notes = models.list_notes(q.strip() or None)
     return templates.TemplateResponse(
-        "index.html", {"request": request, "notes": notes, "q": q}
+        request, "index.html", {"notes": notes, "q": q}
     )
 
 
 @app.get("/notes/new")
 def new_note_form(request: Request):
     return templates.TemplateResponse(
+        request,
         "note_form.html",
-        {
-            "request": request,
-            "note": None,
-            "error": None,
-            "action": "/notes",
-        },
+        {"note": None, "error": None, "action": "/notes"},
     )
 
 
@@ -75,9 +71,9 @@ def create_note(
     title = title.strip()
     if not title:
         return templates.TemplateResponse(
+            request,
             "note_form.html",
             {
-                "request": request,
                 "note": None,
                 "error": "Введите заголовок заметки",
                 "action": "/notes",
@@ -94,9 +90,7 @@ def note_page(request: Request, note_id: int):
     note = models.get_note(note_id)
     if note is None:
         raise HTTPException(status_code=404, detail="Заметка не найдена")
-    return templates.TemplateResponse(
-        "note.html", {"request": request, "note": note}
-    )
+    return templates.TemplateResponse(request, "note.html", {"note": note})
 
 
 @app.get("/notes/{note_id}/edit")
@@ -105,9 +99,9 @@ def edit_note_form(request: Request, note_id: int):
     if note is None:
         raise HTTPException(status_code=404, detail="Заметка не найдена")
     return templates.TemplateResponse(
+        request,
         "note_form.html",
         {
-            "request": request,
             "note": note,
             "error": None,
             "action": f"/notes/{note_id}/edit",
@@ -128,9 +122,9 @@ def update_note(
     title = title.strip()
     if not title:
         return templates.TemplateResponse(
+            request,
             "note_form.html",
             {
-                "request": request,
                 "note": note,
                 "error": "Введите заголовок заметки",
                 "action": f"/notes/{note_id}/edit",
