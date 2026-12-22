@@ -1,10 +1,11 @@
+# Курс "Python в промышленном окружении"
 ## Лабораторная работа #4
-
 **Автор:** Георгий Хороща
-
+**Группа:** <укажите вашу группу>
 **Тема:** Заметки
-
-**Приложение:** https://py4-khoroshcha.onrender.com>
+**Уровень:** хорошо
+**Приложение:** https://py4-khoroshcha.onrender.com
+**Репозиторий:** https://github.com/Gosha-Horosha/py4-khoroshcha
 
 ## Что реализовано
 - Проект из нескольких модулей: `app/main.py` (адреса и обработчики), `app/db.py` (подключение к SQLite), `app/models.py` (работа с таблицами), шаблоны в `app/templates/`, стили в `app/static/`, `requirements.txt` и этот `README.md`
