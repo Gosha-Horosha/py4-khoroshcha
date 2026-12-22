@@ -3,7 +3,12 @@
 {% block content %}
 <article class="note-full">
     <h2>{{ note.title }}</h2>
-    <p class="note-date">Создано: {{ note.created_at }}</p>
+    <p class="note-date">
+        Создано: {{ note.created_at }}
+        {% if notebook %}
+        · Блокнот: <a href="/?notebook={{ notebook.id }}">{{ notebook.name }}</a>
+        {% endif %}
+    </p>
     <p class="note-text">{{ note.text }}</p>
 </article>
 <div class="note-actions">

@@ -10,6 +10,16 @@
     <input type="text" id="title" name="title" maxlength="200" required
            value="{{ note.title if note else '' }}">
 
+    <label for="notebook_id">Блокнот</label>
+    <select id="notebook_id" name="notebook_id">
+        {% for nb in notebooks %}
+        <option value="{{ nb.id }}"
+                {% if note and note.notebook_id == nb.id %}selected{% endif %}>
+            {{ nb.name }}
+        </option>
+        {% endfor %}
+    </select>
+
     <label for="text">Текст</label>
     <textarea id="text" name="text" rows="8">{{ note.text if note else '' }}</textarea>
 

@@ -4,9 +4,17 @@
 <h2>Мои заметки</h2>
 
 <form method="get" action="/" class="search-form">
-    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по заголовку и тексту...">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по тексту...">
+    <select name="notebook">
+        <option value="">Все блокноты</option>
+        {% for nb in notebooks %}
+        <option value="{{ nb.id }}" {% if notebook == nb.id %}selected{% endif %}>
+            {{ nb.name }} ({{ nb.notes_count }})
+        </option>
+        {% endfor %}
+    </select>
     <button type="submit">Найти</button>
-    {% if q %}<a href="/">Сбросить</a>{% endif %}
+    {% if q or notebook %}<a href="/">Сбросить</a>{% endif %}
 </form>
 
 {% if notes %}
@@ -17,6 +25,7 @@
             <a href="/notes/{{ note.id }}" class="note-title">{{ note.title }}</a>
             <span class="note-date">{{ note.created_at }}</span>
         </div>
+        <span class="badge">{{ notebook_names.get(note.notebook_id, '') }}</span>
         {% if note.text %}<p class="note-preview">{{ note.text[:120] }}</p>{% endif %}
         <div class="note-actions">
             <a href="/notes/{{ note.id }}/edit">Изменить</a>
